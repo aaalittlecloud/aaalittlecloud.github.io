@@ -17,6 +17,12 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v6
+      - name: Check site files before deployment
+        run: |
+          node --check public/assets/main.js
+          test -s public/index.html
+          test -s public/assets/cloud.svg
+          test -s public/assets/style.css
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v4
         with:

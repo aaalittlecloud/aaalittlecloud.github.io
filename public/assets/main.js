@@ -1,37 +1,20 @@
-(() => {
-  const year = document.getElementById('year');
-  if (year) year.textContent = String(new Date().getFullYear());
-
-  const host = document.getElementById('cards');
-  const items = window.PROJECTS || [];
-  if (!host) return;
-
-  const frag = document.createDocumentFragment();
-  for (const item of items) {
-    const card = document.createElement('article');
-    card.className = 'card';
-
-    const title = document.createElement('h3');
-    const link = document.createElement('a');
-    link.href = item.url;
-    link.textContent = item.name;
-    link.rel = 'noopener';
-    title.appendChild(link);
-
-    const desc = document.createElement('p');
-    desc.textContent = item.description || '';
-
-    const meta = document.createElement('div');
-    meta.className = 'meta';
-    for (const tag of item.tags || []) {
-      const span = document.createElement('span');
-      span.className = 'tag';
-      span.textContent = tag;
-      meta.appendChild(span);
-    }
-
-    card.append(title, desc, meta);
-    frag.appendChild(card);
-  }
-  host.appendChild(frag);
-})();
+const theme = document.querySelector("button");
+const names = { auto: "自动", light: "浅色", dark: "深色" };
+let mode = "auto";
+try {
+  mode = localStorage.getItem("cloud-theme") || mode;
+} catch {}
+function apply(value) {
+  mode = Object.hasOwn(names, value) ? value : "auto";
+  document.documentElement.dataset.theme = mode;
+  theme.querySelector("span").textContent = names[mode];
+  theme.setAttribute("aria-label", "切换主题，当前" + names[mode]);
+}
+apply(mode);
+theme.hidden = false;
+theme.onclick = () => {
+  apply({ auto: "light", light: "dark", dark: "auto" }[mode]);
+  try {
+    localStorage.setItem("cloud-theme", mode);
+  } catch {}
+};

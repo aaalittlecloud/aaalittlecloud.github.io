@@ -1,50 +1,170 @@
 <!doctype html>
 <html lang="zh-CN">
-<head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="@aaalittlecloud — AI Agent 工具与插件">
-  <title>aaalittlecloud</title>
-  <link rel="stylesheet" href="assets/style.css">
-  <script src="assets/data.js" defer></script>
-  <script src="assets/main.js" defer></script>
-</head>
-<body>
-  <div class="wrap">
-    <header class="head">
-      <a class="brand" href="./">aaalittlecloud</a>
-      <nav>
-        <a href="#projects">项目</a>
-        <a href="https://github.com/aaalittlecloud" rel="noopener">GitHub</a>
-        <a href="https://github.com/aaalittlecloud/aaalittlecloud" rel="noopener">关于</a>
-      </nav>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta
+      name="description"
+      content="小云朵的 OpenClaw 与 DeepSeek Harness 项目。"
+    />
+    <title>小云朵 · aaalittlecloud</title>
+    <link rel="icon" href="assets/cloud.svg" />
+    <link rel="stylesheet" href="assets/style.css" />
+    <script defer src="assets/main.js"></script>
+  </head>
+  <body>
+    <header>
+      <a href="./"
+        ><img
+          src="assets/cloud.svg"
+          alt=""
+          width="34"
+          height="34"
+        />aaalittlecloud</a
+      >
+      <button hidden aria-label="切换主题">
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <path
+            d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5M17 12a5 5 0 1 1-10 0 5 5 0 1 1 10 0Z"
+          /></svg
+        ><span>自动</span>
+      </button>
     </header>
-
     <main>
-      <section class="hero">
-        <p class="eyebrow">@AAALITTLECLOUD</p>
-        <h1>做轻量、可审计的 Agent 工具</h1>
-        <p class="lead">围绕 OpenClaw 与 DeepSeek Harness 编写插件与工具。关注可复算的状态建模、清晰的模块边界，以及把证据边界写清楚的文档。</p>
-        <p class="links">
-          <a class="button" href="https://github.com/aaalittlecloud?tab=repositories" rel="noopener">查看仓库</a>
-          <a class="button ghost" href="https://github.com/aaalittlecloud/aaalittlecloud" rel="noopener">自我介绍</a>
-        </p>
+      <div class="sky" aria-hidden="true"><b></b><b></b><b></b></div>
+      <div class="identity">
+        <div class="cloud" aria-hidden="true"><div></div></div>
+        <h1>小云朵</h1>
+        <a class="feature" href="/openclaw-psyche-flow/"
+          >探索 PsycheFlow
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M4 12h16m-6-6 6 6-6 6" /></svg
+        ></a>
+      </div>
+      <section aria-label="OpenClaw">
+        <h2>OpenClaw</h2>
+        <a
+          class="card"
+          href="https://github.com/aaalittlecloud/openclaw-psyche-flow"
+          style="--a: #68aaff; --b: #4954ed; --delay: -0s"
+        >
+          <i
+            ><svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M2 13h4l3-8 5 15 3-9 2 2h3" /></svg
+          ></i>
+          <span>PsycheFlow<small>情绪与关系模拟</small></span>
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M6 18 18 6M7 6h11v11" />
+          </svg>
+        </a>
+        <a
+          class="card"
+          href="https://github.com/aaalittlecloud/openclaw-sticker-manager"
+          style="--a: #ffb460; --b: #ff6c7f; --delay: -1.3s"
+        >
+          <i
+            ><svg viewBox="0 0 24 24" aria-hidden="true">
+              <path
+                d="M20.5 12.5V8a5 5 0 0 0-5-5H8a5 5 0 0 0-5 5v8a5 5 0 0 0 5 5h4.5q1 0 2-1l5-5q1-1 1-2.5ZM13 21v-4a4 4 0 0 1 4-4h3M8 9h.1M14 9h.1M7.5 12q1.5 2 4 1.5"
+              /></svg
+          ></i>
+          <span>Sticker Manager<small>表情包管理</small></span>
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M6 18 18 6M7 6h11v11" />
+          </svg>
+        </a>
+        <a
+          class="card"
+          href="https://github.com/aaalittlecloud/openclaw-cloud-glide"
+          style="--a: #55d9d2; --b: #098fc2; --delay: -2.6s"
+        >
+          <i
+            ><svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="m3 10 18-7-7 18-3-8-8-3Zm8 3L21 3" /></svg
+          ></i>
+          <span>Cloud Glide<small>资讯浏览与日记</small></span>
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M6 18 18 6M7 6h11v11" />
+          </svg>
+        </a>
       </section>
-
-      <section id="projects" class="section">
-        <div class="section-head">
-          <h2>项目</h2>
-          <span class="hint">按最近维护排列</span>
-        </div>
-        <div id="cards" class="cards"></div>
-        <noscript><p class="hint">启用 JavaScript 后这里会显示项目列表；也可以直接访问 GitHub 仓库。</p></noscript>
+      <section aria-label="DeepSeek Harness">
+        <h2>DeepSeek Harness</h2>
+        <a
+          class="card"
+          href="https://github.com/aaalittlecloud/dsh-psyche-flow"
+          style="--a: #bb90ff; --b: #8250e8; --delay: -3.9000000000000004s"
+        >
+          <i
+            ><svg viewBox="0 0 24 24" aria-hidden="true">
+              <path
+                d="M12 21S2 15 2 8.5C2 3 9 1 12 7c3-6 10-4 10 1.5C22 15 12 21 12 21ZM3 12h5l2-3 3 6 2-3h6"
+              /></svg
+          ></i>
+          <span>PsycheFlow<small>会话状态与记忆</small></span>
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M6 18 18 6M7 6h11v11" />
+          </svg>
+        </a>
+        <a
+          class="card"
+          href="https://github.com/aaalittlecloud/dsh-response-injector"
+          style="--a: #ff89b9; --b: #d948a1; --delay: -5.2s"
+        >
+          <i
+            ><svg viewBox="0 0 24 24" aria-hidden="true">
+              <path
+                d="M19 16a4 4 0 0 0 2-4V8a5 5 0 0 0-5-5H8a5 5 0 0 0-5 5v6a4 4 0 0 0 4 4v3l5-4h4M9 10h7m-4-3-3 3 3 3"
+              /></svg
+          ></i>
+          <span>Response Injector<small>预设下一轮回复</small></span>
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M6 18 18 6M7 6h11v11" />
+          </svg>
+        </a>
+        <a
+          class="card"
+          href="https://github.com/aaalittlecloud/dsh-loan-cal"
+          style="--a: #57dba6; --b: #129579; --delay: -6.5s"
+        >
+          <i
+            ><svg viewBox="0 0 24 24" aria-hidden="true">
+              <path
+                d="M6 3h12a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2ZM8 7h8M8 12h.2m3.8 0h.2m3.8 0h.2M8 16h.2m3.8 0h.2m3.8 0h.2"
+              /></svg
+          ></i>
+          <span>Loan Cal<small>贷款与利率计算</small></span>
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M6 18 18 6M7 6h11v11" />
+          </svg>
+        </a>
       </section>
     </main>
-
-    <footer>
-      <span>© <span id="year"></span> @aaalittlecloud</span>
-      <span>静态页面 · 由 GitHub Actions 部署</span>
-    </footer>
-  </div>
-</body>
+    <nav aria-label="更多链接">
+      <a href="https://github.com/aaalittlecloud"
+        ><svg viewBox="0 0 24 24" aria-hidden="true">
+          <path
+            d="M9 21v-3c0-1 .2-1.5.8-2-4.5-.5-7-2-7-7 0-1.5.6-2.7 1.6-3.7-.3-1-.3-2 .2-3.3 1.6 0 3 .8 3.8 1.4a14 14 0 0 1 7.2 0C17 2.5 18 2 19.4 2c.5 1.3.5 2.3.2 3.3 1 1 1.6 2.2 1.6 3.7 0 5-2.5 6.5-7 7 .6.5.8 1 .8 2v3M9 19c-5 2-4-2-7-2"
+          /></svg
+        >GitHub</a
+      >
+      <a href="https://github.com/aaalittlecloud?tab=repositories"
+        ><svg viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M3 6q0-2 2-2h5l2 3h7q2 0 2 2v9q0 2-2 2H5q-2 0-2-2Z" /></svg
+        >全部仓库</a
+      >
+      <a href="https://github.com/aaalittlecloud/aaalittlecloud"
+        ><svg viewBox="0 0 24 24" aria-hidden="true">
+          <path
+            d="M16 8a4 4 0 1 1-8 0 4 4 0 1 1 8 0ZM4 21a8 7 0 0 1 16 0"
+          /></svg
+        >关于我</a
+      >
+      <a href="https://github.com/aaalittlecloud/aaalittlecloud.github.io"
+        ><svg viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M7 6l-6 6 6 6m10-12 6 6-6 6M14 3l-4 18" /></svg
+        >本站源码</a
+      >
+    </nav>
+  </body>
 </html>
