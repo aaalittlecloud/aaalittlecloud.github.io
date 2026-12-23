@@ -75,7 +75,8 @@ svg {
 button,
 nav,
 .card,
-.feature {
+.feature,
+#language {
   border: 1px solid var(--rim);
   background:
     linear-gradient(130deg, var(--glass), transparent 145%), var(--glass);
@@ -99,8 +100,14 @@ header {
   font-weight: 650;
   letter-spacing: -0.6px;
 }
+.head-tools {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
 button,
-.feature {
+.feature,
+#language {
   padding: 10px 17px;
   border-radius: 28px;
   font-size: 14px;
